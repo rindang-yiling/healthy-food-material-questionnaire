@@ -520,12 +520,12 @@ document.getElementById("demo").innerHTML = DEMO_HTML.map(d => {
 document.getElementById("materials").innerHTML = ORDERED.map((m, k) => `
 <article class="mat locked" data-mat="${m.idx}">
   <div class="mat-head">
-    <span class="mat-idx">材料 ${pad(k + 1)}</span>
-    <span class="mat-count">${k + 1} / 8</span>
+    <span class="mat-idx">材料 ${pad(m.idx)}</span>
+    <span class="mat-count">第 ${k + 1} 则 / 共 8 则</span>
   </div>
   <figure class="frame">
-    <img src="${m.img}" alt="材料 ${k + 1}" data-gate-img="${m.idx}">
-    <figcaption><span>Material ${pad(k + 1)}</span><span>图片 + 文字</span></figcaption>
+    <img src="${m.img}" alt="材料 ${m.idx}" data-gate-img="${m.idx}">
+    <figcaption><span>Material ${pad(m.idx)}</span><span>图片 + 文字</span></figcaption>
   </figure>
   <div class="gate" data-gate="${m.idx}">
     <span class="gate-dot"></span>
