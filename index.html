@@ -768,7 +768,11 @@ function restore(){
         g.acc = g.ms; finishGate(g);
       }
     });
-    if (d.viewed.t1 !== undefined && textTrack) unlockText();
+    if (textTrack && Number.isFinite(d.viewed.t1) && d.viewed.t1 >= 0){
+      textTrack.total = d.viewed.t1 * 1000;
+      textTrack.acc = Math.min(textTrack.total, textTrack.ms);
+      if (textTrack.acc >= textTrack.ms) unlockText();
+    }
   }
   syncAnswers(); updateProgress();
 }
@@ -854,6 +858,7 @@ document.getElementById("submitBtn").addEventListener("click", () => {
   document.querySelectorAll("#main, .cover, .top").forEach(el => el.style.display = "none");
   document.getElementById("donePage").classList.add("on");
   window.scrollTo({top:0, behavior:"instant"});
+  clearTimeout(saveTimer);
   try{ localStorage.removeItem(STORE_KEY); }catch(e){}
 
   document.getElementById("copyBtn").onclick = async () => {
